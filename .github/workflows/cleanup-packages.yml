@@ -1,0 +1,36 @@
+name: Clean up old package versions
+on:
+  schedule:
+    - cron: "00 07 * * 0" # weekly, Sunday 07:00 UTC
+  workflow_dispatch: # allow manually triggering a cleanup run
+
+jobs:
+  cleanup:
+    name: Delete old versions of ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - shyublue-deck
+          - shyublue-bazzite
+          - shyublue-bazzite-nvidia
+          - shyublue-aurora-work
+          - shyublue-aurora
+    steps:
+      - name: Delete old, tagged versions of ${{ matrix.image }}
+        uses: snok/container-retention-policy@v3.0.0
+        with:
+          account: shymega
+          account-type: personal
+          # Falls back to the default workflow token; set a classic PAT with
+          # read:packages/delete:packages scopes as GHCR_CLEANUP_PAT if that
+          # token turns out not to have enough permission to delete versions.
+          token: ${{ secrets.GHCR_CLEANUP_PAT || github.token }}
+          image-names: ${{ matrix.image }}
+          cut-off: 14d
+          keep-at-least: 1
+          tag-selection: tagged
+          skip-tags: latest
