@@ -20,27 +20,29 @@ modules:
         - micro
         - starship
         - atuin
-  - type: rpm-ostree
+  - type: dnf
     repos:
-      - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+      files:
+        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
     install:
-      - atuin
-      - bat
-      - duf
-      - fd-find
-      - htop
-      - httpie
-      - iftop
-      - neovim
-      - pwgen
-      - python3-neovim
-      - python3-tkinter
-      - restic
-      - ripgrep
-      - syncthing
-      - tailscale
-      - thefuck
-      - tldr
+      packages:
+        - atuin
+        - bat
+        - duf
+        - fd-find
+        - htop
+        - httpie
+        - iftop
+        - neovim
+        - pwgen
+        - python3-neovim
+        - python3-tkinter
+        - restic
+        - ripgrep
+        - syncthing
+        - tailscale
+        - thefuck
+        - tldr
   - type: fonts
     fonts:
       nerd-fonts:
@@ -50,7 +52,6 @@ modules:
         - SourceCodePro
         - Terminus
         - JetBrainsMono
-        - NerdFontsSymbolsOnly
       google-fonts:
         - Roboto
         - Open Sans

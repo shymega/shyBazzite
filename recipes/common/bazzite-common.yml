@@ -3,7 +3,8 @@
 ## Shared across all Bazzite-based images (deck + desktop variants): the
 ## gamescope-friendly launcher and a terminal emulator for desktop mode.
 modules:
-  - type: rpm-ostree
+  - type: dnf
     install:
-      - fuzzel
-      - konsole
+      packages:
+        - fuzzel
+        - konsole

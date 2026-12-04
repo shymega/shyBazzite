@@ -7,8 +7,9 @@ image-version: stable
 
 modules:
   - from-file: common/base.yml
-  - type: rpm-ostree
+  - type: dnf
     install:
-      - openvpn
-      - NetworkManager-openvpn
-      - NetworkManager-openvpn-gnome
+      packages:
+        - openvpn
+        - NetworkManager-openvpn
+        - NetworkManager-openvpn-gnome
