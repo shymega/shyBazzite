@@ -23,7 +23,7 @@ jobs:
       group: ${{ github.workflow }}-${{ matrix.recipe }}-${{ github.ref || github.run_id }}
       cancel-in-progress: true
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         recipe:
           - bazzite-deck.yml
