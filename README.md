@@ -5,9 +5,11 @@ Personal [Universal Blue](https://universal-blue.org/) images, built with [BlueB
 | Recipe | Base image | Target |
 | --- | --- | --- |
 | [`bazzite-deck.yml`](recipes/bazzite-deck.yml) | `ghcr.io/ublue-os/bazzite-deck` | Steam Deck, Win4, Win Max 2 |
+| [`bazzite-deck-nvidia.yml`](recipes/bazzite-deck-nvidia.yml) | `ghcr.io/ublue-os/bazzite-deck-nvidia` | Steam Deck, Win4, Win Max 2, Nvidia GPU |
 | [`bazzite-desktop.yml`](recipes/bazzite-desktop.yml) | `ghcr.io/ublue-os/bazzite` | Bazzite desktop/laptop |
 | [`bazzite-desktop-nvidia.yml`](recipes/bazzite-desktop-nvidia.yml) | `ghcr.io/ublue-os/bazzite-nvidia` | Bazzite desktop/laptop, Nvidia GPU |
 | [`aurora-work.yml`](recipes/aurora-work.yml) | `ghcr.io/ublue-os/aurora-dx` | Work laptop (adds OpenVPN) |
+| [`aurora-work-nvidia.yml`](recipes/aurora-work-nvidia.yml) | `ghcr.io/ublue-os/aurora-dx-nvidia-open` | Work laptop, Nvidia GPU (adds OpenVPN) |
 | [`aurora-desktop.yml`](recipes/aurora-desktop.yml) | `ghcr.io/ublue-os/aurora-dx` | Personal desktop/laptop |
 
 ## Installation

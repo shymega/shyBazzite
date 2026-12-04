@@ -1,0 +1,10 @@
+---
+name: shyublue-deck-nvidia
+description: Bazzite image for Steam Deck, Win4, and Win Max 2 handhelds with Nvidia GPUs.
+
+base-image: ghcr.io/ublue-os/bazzite-deck-nvidia
+image-version: stable-45
+
+modules:
+  - from-file: common/base.yml
+  - from-file: common/bazzite-common.yml

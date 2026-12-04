@@ -15,9 +15,11 @@ jobs:
       matrix:
         image:
           - shyublue-deck
+          - shyublue-deck-nvidia
           - shyublue-bazzite
           - shyublue-bazzite-nvidia
           - shyublue-aurora-work
+          - shyublue-aurora-work-nvidia
           - shyublue-aurora
     steps:
       - name: Delete old, tagged versions of ${{ matrix.image }}

@@ -27,9 +27,11 @@ jobs:
       matrix:
         recipe:
           - bazzite-deck.yml
+          - bazzite-deck-nvidia.yml
           - bazzite-desktop.yml
           - bazzite-desktop-nvidia.yml
           - aurora-work.yml
+          - aurora-work-nvidia.yml
           - aurora-desktop.yml
     steps:
       # the build is fully handled by the reusable github action
