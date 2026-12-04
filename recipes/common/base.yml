@@ -21,9 +21,6 @@ modules:
         - starship
         - atuin
   - type: dnf
-    repos:
-      files:
-        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
     install:
       packages:
         - atuin
@@ -40,7 +37,6 @@ modules:
         - restic
         - ripgrep
         - syncthing
-        - tailscale
         - thefuck
         - tldr
   - type: fonts

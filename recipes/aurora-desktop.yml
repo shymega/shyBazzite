@@ -7,3 +7,4 @@ image-version: stable
 
 modules:
   - from-file: common/base.yml
+  - from-file: common/aurora-common.yml
