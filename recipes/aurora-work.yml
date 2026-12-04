@@ -3,7 +3,7 @@ name: shyublue-aurora-work
 description: Aurora DX image for my work laptop, with OpenVPN support.
 
 base-image: ghcr.io/ublue-os/aurora-dx
-image-version: stable-44
+image-version: stable
 
 modules:
   - !include common/base.yml
