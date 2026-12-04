@@ -6,5 +6,5 @@ base-image: ghcr.io/ublue-os/bazzite-deck
 image-version: stable-44
 
 modules:
-  - !include common/base.yml
-  - !include common/bazzite-common.yml
+  - from-file: common/base.yml
+  - from-file: common/bazzite-common.yml

@@ -6,4 +6,4 @@ base-image: ghcr.io/ublue-os/aurora-dx
 image-version: stable
 
 modules:
-  - !include common/base.yml
+  - from-file: common/base.yml
