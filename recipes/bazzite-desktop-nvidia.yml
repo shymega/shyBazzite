@@ -1,0 +1,10 @@
+---
+name: shyublue-bazzite-nvidia
+description: Bazzite image for desktop/laptop gaming machines with Nvidia GPUs.
+
+base-image: ghcr.io/ublue-os/bazzite-nvidia
+image-version: stable-44
+
+modules:
+  - !include common/base.yml
+  - !include common/bazzite-common.yml

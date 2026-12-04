@@ -1,0 +1,10 @@
+---
+name: shyublue-deck
+description: Bazzite image for Steam Deck, Win4, and Win Max 2 handhelds.
+
+base-image: ghcr.io/ublue-os/bazzite-deck
+image-version: stable-44
+
+modules:
+  - !include common/base.yml
+  - !include common/bazzite-common.yml

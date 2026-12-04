@@ -1,0 +1,9 @@
+---
+name: shyublue-aurora
+description: Aurora DX image for my personal desktop/laptop machines.
+
+base-image: ghcr.io/ublue-os/aurora-dx
+image-version: stable-44
+
+modules:
+  - !include common/base.yml
