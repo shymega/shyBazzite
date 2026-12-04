@@ -6,6 +6,7 @@ set -euo pipefail
 
 RELEASE="$(rpm -E %fedora)"
 
+dnf remove -y {dkms-,}logitech-trueforce
 dnf install -y https://zfsonlinux.org/fedora/zfs-release-3-2$(rpm --eval "%{dist}").noarch.rpm
 dnf install -y kernel-devel-"$(rpm -qa kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
 dnf install -y zfs
