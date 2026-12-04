@@ -1,0 +1,10 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+## Shared across all Aurora-based images: Tailscale. Unlike Bazzite,
+## aurora-dx already ships the pkgs.tailscale.com repo out of the box, so
+## only the package install is needed here.
+modules:
+  - type: dnf
+    install:
+      packages:
+        - tailscale

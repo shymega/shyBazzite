@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+## Shared across all Bazzite-based images (deck + desktop variants): the
+## gamescope-friendly launcher, a terminal emulator for desktop mode, and
+## Tailscale (unlike Aurora, Bazzite doesn't ship the repo out of the box).
+modules:
+  - type: dnf
+    repos:
+      files:
+        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+    install:
+      packages:
+        - fuzzel
+        - konsole
+        - tailscale

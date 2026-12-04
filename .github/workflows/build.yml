@@ -10,10 +10,6 @@ on:
 
   pull_request:
   workflow_dispatch: # allow manually triggering builds
-concurrency:
-  # only run one build at a time
-  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
-  cancel-in-progress: true
 jobs:
   bluebuild:
     name: Build Custom Image
@@ -22,12 +18,21 @@ jobs:
       contents: read
       packages: write
       id-token: write
+    concurrency:
+      # only run one build per recipe at a time
+      group: ${{ github.workflow }}-${{ matrix.recipe }}-${{ github.ref || github.run_id }}
+      cancel-in-progress: true
     strategy:
-      fail-fast: false # stop GH from cancelling all matrix builds if one fails
+      fail-fast: true
       matrix:
         recipe:
-          # !! Add your recipes here
-          - recipe.yml
+          - bazzite-deck.yml
+          - bazzite-deck-nvidia.yml
+          - bazzite-desktop.yml
+          - bazzite-desktop-nvidia.yml
+          - aurora-work.yml
+          - aurora-work-nvidia.yml
+          - aurora-desktop.yml
     steps:
       # the build is fully handled by the reusable github action
       - name: Build Custom Image

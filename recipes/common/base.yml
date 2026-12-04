@@ -1,10 +1,7 @@
 ---
-name: shybazzite
-description: This is my personal OS image for gaming.
-
-base-image: ghcr.io/ublue-os/bazzite-deck
-image-version: stable-45
-
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+## Shared across every shyUBlue image (Aurora and Bazzite): ZFS, signing,
+## fonts, and the general-purpose CLI tooling/apps wanted on any machine.
 modules:
   - type: files
     files:
@@ -24,21 +21,15 @@ modules:
         - starship
         - atuin
   - type: dnf
-    repos: 
-      files:
-        - https://download.docker.com/linux/fedora/docker-ce.repo
-        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
     install:
       packages:
         - atuin
         - bat
         - duf
         - fd-find
-        - fuzzel
         - htop
         - httpie
         - iftop
-        - konsole
         - neovim
         - pwgen
         - python3-neovim
@@ -46,7 +37,6 @@ modules:
         - restic
         - ripgrep
         - syncthing
-        - tailscale
         - thefuck
         - tldr
   - type: fonts

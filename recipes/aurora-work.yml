@@ -1,0 +1,16 @@
+---
+name: shyublue-aurora-work
+description: Aurora DX image for my work laptop, with OpenVPN support.
+
+base-image: ghcr.io/ublue-os/aurora-dx
+image-version: stable
+
+modules:
+  - from-file: common/base.yml
+  - from-file: common/aurora-common.yml
+  - type: dnf
+    install:
+      packages:
+        - openvpn
+        - NetworkManager-openvpn
+        - NetworkManager-openvpn-gnome

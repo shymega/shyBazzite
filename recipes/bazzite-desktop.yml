@@ -1,0 +1,10 @@
+---
+name: shyublue-bazzite
+description: Bazzite image for desktop/laptop gaming machines.
+
+base-image: ghcr.io/ublue-os/bazzite
+image-version: stable-45
+
+modules:
+  - from-file: common/base.yml
+  - from-file: common/bazzite-common.yml
