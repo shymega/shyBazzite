@@ -2,11 +2,11 @@ name: bluebuild
 on:
   schedule:
     - cron:
-        "00 03 * * 2" # build at 03:00 UTC every Tuesday
+        "00 03 * * 6" # build at 03:00 UTC every Saturday
         # (03:00 Europe/London in winter/GMT; drifts to 04:00 local during
-        # BST). ublue's bazzite build finishes ~06:00 UTC Mondays and
-        # aurora's stable build finishes ~02:00 UTC Tuesdays, so this gives
-        # a 1-hour buffer after the later of the two.
+        # BST, since GitHub Actions cron has no timezone support). Well
+        # after ublue's weekly builds (bazzite finishes ~06:00 UTC Mondays,
+        # aurora's stable build finishes ~02:00 UTC Tuesdays), so no rush.
   push:
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"
