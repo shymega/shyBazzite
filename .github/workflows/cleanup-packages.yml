@@ -25,14 +25,13 @@ jobs:
       - name: Delete old, tagged versions of ${{ matrix.image }}
         uses: snok/container-retention-policy@v3.0.0
         with:
-          account: shymega
-          account-type: personal
+          account: user
           # Falls back to the default workflow token; set a classic PAT with
           # read:packages/delete:packages scopes as GHCR_CLEANUP_PAT if that
           # token turns out not to have enough permission to delete versions.
           token: ${{ secrets.GHCR_CLEANUP_PAT || github.token }}
           image-names: ${{ matrix.image }}
+          image-tags: "!latest"
           cut-off: 14d
-          keep-at-least: 1
+          keep-n-most-recent: 1
           tag-selection: tagged
-          skip-tags: latest
